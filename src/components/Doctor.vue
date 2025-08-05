@@ -1,41 +1,91 @@
 <template>
   <div class="doctor-container">
     <h1>Doctor Component</h1>
-    <p>This is the Doctor component.</p>
+    <p>Agregar un nuevo Doctor</p>
 
-    <form class="doctor-form" action="">
+    <form class="doctor-form" @submit.prevent="guardarDoctor">
       <label for="cedula">Cedula:</label>
-      <input type="text" id="cedula" name="cedula" />
+      <input
+        type="text"
+        id="cedula"
+        name="cedula"
+        v-model="doctor.cedula"
+        required
+      />
 
       <label class="separador"></label>
 
       <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre" />
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        v-model="doctor.nombre"
+        required
+      />
 
       <label class="separador"></label>
 
       <label for="apellido">Apellido:</label>
-      <input type="text" id="apellido" name="apellido" />
+      <input
+        type="text"
+        id="apellido"
+        name="apellido"
+        v-model="doctor.apellido"
+        required
+      />
 
       <label class="separador"></label>
 
       <label for="genero">Genero:</label>
-      <select id="genero" name="genero">
+      <select id="genero" name="genero" v-model="doctor.genero" required>
         <option value="Hombre">Masculino</option>
         <option value="Mujer">Femenino</option>
       </select>
+
+      <label class="separador"></label>
+
+      {{ mensaje }}
+
+      <button class="btnDoctor" type="submit">Guardar</button>
     </form>
-
-    <label class="separador"></label>
-
-    <button class="btnDoctor">Guardar</button>
   </div>
 </template>
 
 <script>
-import { obtenerDoctoresPorIdFachada } from "@/client/DoctorClient.js";
+import { guardarDoctorFachada } from "@/client/DoctorClient.js";
 
-export default {};
+export default {
+  name: "Doctor",
+  data() {
+    return {
+      doctor: {
+        cedula: "",
+        nombre: "",
+        apellido: "",
+        genero: "",
+      },
+      mensaje: "",
+    };
+  },
+  methods: {
+    async guardarDoctor() {
+      try {
+        const resultado = await guardarDoctorFachada(this.doctor);
+        this.mensaje = "Doctor agregado exitosamente";
+        this.doctor = {
+          cedula: "",
+          nombre: "",
+          apellido: "",
+          genero: "",
+        };
+      } catch (error) {
+        this.mensaje = "Error al guardar al Doctor";
+        console.error(error);
+      }
+    },
+  },
+};
 </script>
 
 <style>
